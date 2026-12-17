@@ -182,6 +182,7 @@
     const list = Fiqh.stations(), i = list.indexOf(s), prev = list[i - 1], next = list[i + 1];
     const TABS = [['lab', 'جرّب', 'lab'], ['read', 'قارن', 'read'], ['notes', 'انتبه', ''], ['quiz', 'اختبر', 'quiz']];
     view.innerHTML = `<article class="st d-${s.door.id}"><header class="top"><div class="in">${arch(s.art)}<div><p class="crumb"><a href="#map">الأبواب</a><a href="#${s.door.id}">${s.door.title}</a><span>${s.place}</span></p><h1 tabindex="-1">${s.title}</h1><p class="hook">${s.hook}</p></div></div></header>
+      <p class="trial slim"><span><b>نسخة تجريبية</b> لم يراجعها متخصّص بعد.</span> <a href="#about">التفاصيل</a></p>
       <nav class="tabs" aria-label="أقسام المحطة"><div>${TABS.map(([k, n, star]) => `<button type="button" data-tab="${k}">${n}${star ? `<span data-star="${star}"></span>` : ''}</button>`).join('')}</div></nav>
       <div class="pane"></div>
       <nav class="pn" aria-label="المحطات المجاورة">${prev ? `<a href="#${prev.id}"><small>المحطة السابقة</small><b>${prev.title}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}" class="nx"><small>المحطة التالية</small><b>${next.title}</b></a>` : ''}</nav></article>`;
