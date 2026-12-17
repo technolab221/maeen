@@ -24,8 +24,8 @@
   const go = hash => { if (location.hash.slice(1) === hash) (hash === 'host' ? hostPage : mount)(root); else location.hash = hash; };
   const say = t => ui().toast(`<span>${esc(t)}</span>`);
 
-  const ERR = { 'auth/popup-blocked': 'منع المتصفح نافذة الدخول. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.', 'auth/popup-closed-by-user': 'أُغلقت نافذة الدخول قبل إتمامها.', 'auth/cancelled-popup-request': 'أُغلقت نافذة الدخول قبل إتمامها.', 'auth/unauthorized-domain': 'هذا العنوان غير مضاف إلى النطاقات المسموح بها في Firebase.', 'auth/operation-not-allowed': 'طريقة الدخول هذه غير مفعّلة في Firebase.', 'auth/network-request-failed': 'تعذّر الاتصال. تحقّق من الشبكة.' };
-  const why = e => ERR[e?.code] || (/permission/i.test(e?.message || e?.code || '') ? 'لا تسمح اللعبة بهذا الآن. ربما أُغلق الانضمام أو انتهت.' : 'تعذّر الاتصال بالخادم. تحقّق من الشبكة ثم أعد المحاولة.');
+  const ERR = { 'auth/popup-blocked': 'منع المتصفح نافذة الدخول. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.', 'auth/popup-closed-by-user': 'أُغلقت نافذة الدخول قبل إتمامها.', 'auth/cancelled-popup-request': 'أُغلقت نافذة الدخول قبل إتمامها.', 'auth/unauthorized-domain': 'هذا العنوان غير مضاف إلى النطاقات المسموح بها في Firebase.', 'auth/operation-not-allowed': 'طريقة الدخول هذه غير مفعّلة في Firebase.', 'auth/network-request-failed': 'تعذّر الاتصال. تحقّق من الشبكة.', 'auth/web-storage-unsupported': 'يمنع المتصفح حفظ الدخول. افتح الموقع في نافذة عادية لا خاصة، واسمح بملفات تعريف الارتباط.', 'auth/user-disabled': 'هذا الحساب موقوف.' };
+  const why = e => ERR[e?.code] || (/permission/i.test(e?.message || e?.code || '') ? 'لا تسمح اللعبة بهذا الآن. ربما أُغلق الانضمام أو انتهت.' : /^auth\//.test(e?.code || '') ? `تعذّر الدخول. جرّب متصفح Chrome أو Edge. رمز الخطأ: ${e.code}` : 'تعذّر الاتصال بالخادم. تحقّق من الشبكة ثم أعد المحاولة.');
   /** يشغّل عملاً شبكياً من زرّ: يعطّله أثناء العمل ويعرض الخطأ بجانبه */
   async function busy(btn, f, box) {
     const t = btn?.innerHTML; if (btn) { btn.disabled = true; btn.innerHTML = 'لحظة…'; } if (box) box.textContent = '';
