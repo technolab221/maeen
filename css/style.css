@@ -59,6 +59,10 @@ dialog form{display:grid;gap:12px;padding:24px}dialog h2{font-size:21px}dialog p
 .btn.ghost{background:#fff;box-shadow:0 4px 0 var(--line),inset 0 0 0 2px var(--line);color:var(--co)}.btn.ghost:hover{background:var(--soft)}.btn.ghost:active{box-shadow:0 0 0 var(--line),inset 0 0 0 2px var(--line)}
 .btn:disabled{opacity:.4;cursor:default;pointer-events:none}.acts{display:flex;flex-wrap:wrap;gap:12px}
 
+/* شارة النسخة التجريبية: تُحذف من home() في app.js بعد اعتماد المحتوى */
+.trial{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;padding:8px var(--gut);background:#fbe7b8;color:#4a3200;font-size:14.5px;line-height:1.7;text-align:center}
+.trial b{display:inline-block;margin-inline-end:6px;padding:1px 12px;border-radius:99px;background:#6b4900;color:#fff;font-weight:600;font-size:13px}.trial a{padding:6px 4px;font-weight:600}
+
 /* المشهد الأول */
 .hero{background:#143281;overflow:hidden}.hero-in{display:flex;flex-direction:column}
 .hero-in>svg{order:2;width:100%;height:auto;margin-top:-26px;overflow:visible}
