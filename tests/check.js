@@ -4,7 +4,7 @@ const root = path.join(__dirname, '..');
 const ctx = { localStorage: { getItem: () => null, setItem() {} }, console };
 ctx.window = ctx; vm.createContext(ctx);
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => !/labs|app\.js/.test(f));
+const files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => !/labs|app\.js|live/.test(f));
 for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 
 const { Fiqh: F, Art: A, Estate: E } = ctx;

@@ -288,21 +288,23 @@
       <h2>كيف تقرأ المقارنات؟</h2><p>يُذكر لكل مذهب قوله المعتمد أو المشهور باختصار، وقد توجد في المذهب أقوال وتفاصيل لم تُذكر. اللون في المختبرات يصف الحكم، ولا يعني ترجيح مذهب على آخر.</p>
       <h2>كتب للتوسّع والتوثيق</h2><ul><li><b>مقارن:</b> الموسوعة الفقهية الكويتية، والفقه على المذاهب الأربعة للجزيري، والفقه الإسلامي وأدلته للزحيلي</li><li><b>الحنفية:</b> الهداية للمرغيناني، وردّ المحتار لابن عابدين</li><li><b>المالكية:</b> مختصر خليل مع الشرح الكبير للدردير</li><li><b>الشافعية:</b> منهاج الطالبين للنووي مع مغني المحتاج للشربيني</li><li><b>الحنابلة:</b> الروض المربع، وكشّاف القناع للبهوتي</li></ul>
       <h2>ما لم يُدرج</h2><p>تُركت أبواب العتق والرقّ لزوال محلّها اليوم. وأبواب الجنايات والحدود والقضاء والسِّيَر هنا للتعريف بما قرّره الفقهاء، وتطبيقها للدولة وقضائها وحدهما.</p>
-      <h2>خصوصيتك</h2><p>يُحفظ تقدّمك في متصفحك على هذا الجهاز فقط.</p></section>`;
+      <h2>خصوصيتك</h2><p>يُحفظ تقدّمك في التعلّم في متصفحك على هذا الجهاز فقط.</p><p>أما المسابقات الحيّة فتعمل عبر خدمة Firebase من Google: يُحفظ فيها اسمك المستعار وإجاباتك ونقاطك أثناء المسابقة، وتُحذف حين ينهيها المنظّم. وإن حفظ المنظّم النتيجة في مجموعة بقي اسمك المستعار ومجموع نقاطك فيها حتى يحذفها. ويدخل المنظّم بحسابه في Google، وتُحفظ اختباراته ومجموعاته باسمه.</p></section>`;
   }
 
   /* ───── التنقّل ───── */
   let booted = false;
   function route() {
     /* الرابط اسم بسيط: #map أو #compare أو معرّف المحطة مثل #wudu */
-    const p = location.hash.slice(1), pages = { compare, arena, badges, about }, isSt = !!Fiqh.find(p), door = Fiqh.doors.find(d => d.id === p), nav = pages[p] ? p : 'map';
+    const p = location.hash.slice(1), code = p.match(/^join-(\d{6})$/)?.[1], pages = { compare, arena, badges, about, live: () => Live.mount(view), host: () => Live.hostPage(view) }, isSt = !!Fiqh.find(p), door = Fiqh.doors.find(d => d.id === p), nav = code || p === 'host' ? 'live' : pages[p] ? p : 'map';
     current = null; if (dlg.open) dlg.close();
-    if (isSt) station(p); else if (door) doorPage(door); else (pages[p] || home)();
+    Live.leave();
+    if (code) Live.mount(view, code); else if (isSt) station(p); else if (door) doorPage(door); else (pages[p] || home)();
     $$('[data-nav]').forEach(a => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const h = $('h1', view); document.title = isSt || door || pages[p] ?`${h?.textContent || ''} | مَعين` : 'مَعين';
+    const h = $('h1', view); document.title = code || p === 'live' || p === 'host' ? 'المسابقات الحيّة | مَعين' : isSt || door || pages[p] ? `${h?.textContent || ''} | مَعين` : 'مَعين';
     scrollTo(0, 0); if (booted) $('h1[tabindex]', view)?.focus({ preventScroll: true }); booted = true;
   }
   let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; rivers(); } });
+  window.MaeenUI = { toast, burst, sound };
   addEventListener('hashchange', route);
   hud(); route();
 })();
