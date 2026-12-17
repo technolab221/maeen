@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مَعين</title>
+<meta name="claude:search" content="تطبيق تفاعلي مصوّر بالعربية لتعلّم الفقه ببساطة على المذاهب الأربعة في تسعة عشر باباً: العبادات والأسرة والأموال والقضاء. يجرّب المتعلّم المحاكيات، ويحسب الزكاة والميراث، ويقارن الأقوال ومصادرها، ويجمع النجوم والأوسمة. Interactive Islamic fiqh learning game covering nineteen chapters across the four madhhabs, drawn as arcades in Iznik tile colours from dawn to night.">
+<meta name="description" content="الفقه ببساطة: تطبيق تفاعلي مصوّر لتعلّم الفقه على المذاهب الأربعة.">
+<meta name="theme-color" content="#143281">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143281'/%3E%3Cpath d='M16 5c6 8 9 12 9 15a9 9 0 0 1-18 0c0-3 3-7 9-15Z' fill='%238fe3e4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&family=Amiri&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('view').focus()">تخطَّ إلى المحتوى</a>
+<header class="bar-top">
+  <a class="brand" href="#map"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c8 10 11 15 11 19a11 11 0 0 1-22 0c0-4 3-9 11-19Z" fill="#8fe3e4"/><path d="M10 21a6 6 0 0 0 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>مَعين</a>
+  <nav class="main" aria-label="التنقّل الرئيسي">
+    <a href="#map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11c0-5 5-5 8-8 3 3 8 3 8 8v10M9 21v-6c0-2 2-2 3-4 1 2 3 2 3 4v6M2 21h20"/></svg>الأبواب</a>
+    <a href="#compare" data-nav="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2.500 6a3 3 0 0 0 5 0ZM20 7l-2.500 6a3 3 0 0 0 5 0Z"/></svg>المقارن</a>
+    <a href="#arena" data-nav="arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 9-12h-6Z"/></svg>التحدي</a>
+    <a href="#badges" data-nav="badges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.200 6.100L12 16.700 6.500 19.700l1.200-6.100L3.200 9.400l6.100-.8Z"/></svg>أوسمتي</a>
+  </nav>
+  <button type="button" id="madb" class="madb" aria-haspopup="dialog"></button>
+  <div id="hud"></div>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer><p>مَعين تطبيق تعليمي ولا يغني عن سؤال أهل العلم.</p><a href="#about">عن المحتوى ومراجعه</a></footer>
+<dialog id="madd" aria-labelledby="mad-h"></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/art-more.js"></script>
+<script src="js/art-life.js"></script>
+<script src="data/taharah.js"></script>
+<script src="data/salah.js"></script>
+<script src="data/janaiz.js"></script>
+<script src="data/zakah.js"></script>
+<script src="data/siyam.js"></script>
+<script src="data/hajj.js"></script>
+<script src="data/usrah.js"></script>
+<script src="data/atimah.js"></script>
+<script src="data/ayman.js"></script>
+<script src="data/libas.js"></script>
+<script src="data/buyu.js"></script>
+<script src="data/uqud.js"></script>
+<script src="data/amanat.js"></script>
+<script src="data/tabarruat.js"></script>
+<script src="data/mawarith.js"></script>
+<script src="data/jinayat.js"></script>
+<script src="data/hudud.js"></script>
+<script src="data/qada.js"></script>
+<script src="data/siyar.js"></script>
+<script src="data/index.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/estate.js"></script>
+<script src="js/labs-more.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
